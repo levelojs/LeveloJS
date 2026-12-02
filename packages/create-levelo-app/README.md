@@ -58,10 +58,10 @@ bunx create-levelo-app my-app     # uses bun
 
 ## Templates
 
-| Template | Description | Status |
-| -------- | ----------- | ------ |
-| `vite-tsx` | Vite + TypeScript | Recommended |
-| `vite-jsx` | Vite + JavaScript | Available |
+| Template     | Description             | Status        |
+| ------------ | ----------------------- | ------------- |
+| `vite-tsx`   | Vite + TypeScript       | Recommended   |
+| `vite-jsx`   | Vite + JavaScript       | Available     |
 | `levelo-tsx` | Levelo CLI + TypeScript | Early preview |
 | `levelo-jsx` | Levelo CLI + JavaScript | Early preview |
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { exec } from 'child_process';
-import { promisify } from 'util';
 import * as p from '@clack/prompts';
 import chalk from 'chalk';
+import { exec } from 'child_process';
+import fs from 'fs';
 import ora from 'ora';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { promisify } from 'util';
 
 const execPromise = promisify(exec);
 const __filename = fileURLToPath(import.meta.url);
@@ -86,15 +86,14 @@ async function main() {
     packageManager = 'bun';
   }
 
-  const installCmd = packageManager === 'npm'
-    ? 'npm install --no-audit --no-fund'
-    : packageManager === 'pnpm'
-    ? 'pnpm install --allow-build esbuild'
-    : `${packageManager} install`;
+  const installCmd =
+    packageManager === 'npm'
+      ? 'npm install --no-audit --no-fund'
+      : packageManager === 'pnpm'
+        ? 'pnpm install --allow-build esbuild'
+        : `${packageManager} install`;
 
-  const runCmd = packageManager === 'npm'
-    ? 'npm run dev'
-    : `${packageManager} dev`;
+  const runCmd = packageManager === 'npm' ? 'npm run dev' : `${packageManager} dev`;
 
   // ---------- Args ----------
   const args = process.argv.slice(2);
@@ -145,7 +144,9 @@ Templates:
   if (templateId) {
     const found = templates.find((t) => t.value === templateId);
     if (!found) {
-      p.cancel(`Unknown template "${templateId}". Available: vite-tsx, vite-jsx, levelo-tsx, levelo-jsx`);
+      p.cancel(
+        `Unknown template "${templateId}". Available: vite-tsx, vite-jsx, levelo-tsx, levelo-jsx`,
+      );
       process.exit(1);
     }
   } else {
@@ -181,7 +182,7 @@ Templates:
   if (templateId.startsWith('levelo')) {
     p.note(
       'Levelo CLI is in early preview (alpha).\nFor production work, Vite + TypeScript is recommended.',
-      'Note'
+      'Note',
     );
   }
 
@@ -223,9 +224,10 @@ Templates:
 
     s.succeed('Project created successfully!');
 
-    const nextSteps = targetArg !== '.'
-      ? `cd ${targetArg}\n${noInstall ? `${installCmd}\n` : ''}${runCmd}`
-      : `${noInstall ? `${installCmd}\n` : ''}${runCmd}`;
+    const nextSteps =
+      targetArg !== '.'
+        ? `cd ${targetArg}\n${noInstall ? `${installCmd}\n` : ''}${runCmd}`
+        : `${noInstall ? `${installCmd}\n` : ''}${runCmd}`;
 
     p.note(nextSteps, 'Next steps');
     p.outro(chalk.green(`Happy coding with Levelo JS!`));

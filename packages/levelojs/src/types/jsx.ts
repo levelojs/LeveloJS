@@ -8,6 +8,12 @@ export type CSSProperties = {
   [customProperty: `--${string}`]: Reactive<string | number>;
 };
 
+// Ref and key types aligned with runtime/web/jsx-runtime.ts
+export type Key = string | number;
+export type RefCallback<T = Element> = (instance: T | null) => void;
+export type RefObject<T = Element> = { current: T | null };
+export type Ref<T = Element> = RefCallback<T> | RefObject<T> | null | undefined;
+
 declare global {
   function h(tag: any, props?: Record<string, any> | null, ...children: any[]): any;
   function Fragment(props: { children?: any }): any;
@@ -20,6 +26,10 @@ declare global {
     }
     export interface ElementChildrenAttribute {
       children: {};
+    }
+    // Allows key on JSX elements and list-rendered items
+    export interface IntrinsicAttributes {
+      key?: Key;
     }
 
     export interface DOMEvents {
@@ -45,6 +55,7 @@ declare global {
     }
 
     export interface HTMLAttributes extends DOMEvents {
+      ref?: Ref<HTMLElement>;
       class?: string | undefined;
       className?: string | undefined;
       id?: string | undefined;
@@ -384,4 +395,5 @@ export type JSX = {
   IntrinsicElements: JSX.IntrinsicElements;
   HTMLAttributes: JSX.HTMLAttributes;
   DOMEvents: JSX.DOMEvents;
+  IntrinsicAttributes: JSX.IntrinsicAttributes;
 };

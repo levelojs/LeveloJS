@@ -45,8 +45,22 @@ export function h(tag: TagType, props: Record<string, any> | null, ...children: 
 
     let targetKey = key;
 
+    // Handle raw HTML string rendering with reactive getter support and safe fallbacks
     if (key === 'renderString') {
-      element.innerHTML = String(value);
+      const descriptor = Object.getOwnPropertyDescriptor(safeProps, key);
+
+      const applyHtml = (raw: unknown) => {
+        const resolved = typeof raw === 'function' ? raw() : raw;
+        element.innerHTML = resolved == null || resolved === false ? '' : String(resolved);
+      };
+
+      if (descriptor && descriptor.get) {
+        effect(() => {
+          applyHtml(safeProps[key]);
+        });
+      } else {
+        applyHtml(value);
+      }
       return;
     }
 

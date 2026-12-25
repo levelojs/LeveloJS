@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.2.2] - 2026-12-25
+
+### Fixed
+- Added `_gitignore` files to all templates (`vite-tsx`, `vite-jsx`, `levelo-cli-tsx`, `levelo-cli-jsx`) alongside `.gitignore` so npm/pnpm no longer strips ignore rules during publishing.
+- Newly scaffolded projects now properly include a `.gitignore` file.
+
 ## 2.2.1 - 2026-11-28
 
 ### Fixed

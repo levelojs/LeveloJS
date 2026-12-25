@@ -1,6 +1,6 @@
 {
   "name": "create-levelo-app",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "description": "The official standard boilerplate bootstrapper for Levelo JS applications",
   "type": "module",
   "bin": {
@@ -31,7 +31,7 @@
     "type": "git",
     "url": "git+https://github.com/levelojs/LeveloJs.git"
   },
-  "homepage": "https://github.com/levelojs/LeveloJs#readme",
+  "homepage": "https://levelojs.motionmindx.com",
   "publishConfig": {
     "access": "public"
   },
